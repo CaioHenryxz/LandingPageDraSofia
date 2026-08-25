@@ -38,7 +38,6 @@ export function HeroSection() {
 
   const typeYRaw = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const typeY = useSpring(typeYRaw, { stiffness: 220, damping: 40, mass: 0.4 });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const ruleY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
@@ -155,7 +154,7 @@ export function HeroSection() {
 
         {/* ── image block: cols 8–12, bleeds right ── */}
         <motion.div
-          style={{ y: imageY, opacity: fade }}
+          style={{ opacity: fade }}
           className="mx-auto w-full max-w-[16rem] md:col-span-4 md:col-start-9 md:mx-0 md:max-w-[20rem] md:-mr-6 lg:-mr-10"
         >
           <ImageCard
@@ -165,7 +164,7 @@ export function HeroSection() {
             aspect="tall"
             treatment="portrait"
             priority
-            parallax={34}
+            parallax={0}
             sizes="(max-width: 768px) 100vw, 42vw"
           />
         </motion.div>
@@ -180,31 +179,6 @@ export function HeroSection() {
         ))}
       </div>
 
-      {/* ── baseline: location + scroll indicator ── */}
-      <motion.div
-        style={{ opacity: fade }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.3 }}
-        className="mx-auto mt-10 flex w-full max-w-[1440px] items-center justify-between gap-6 px-6 md:mt-14 md:px-10"
-      >
-        <span className="font-sans text-[11px] uppercase tracking-[0.24em] text-steel">
-          {t.hero.place}
-        </span>
-
-        <div className="flex items-center gap-4">
-          <span className="hidden font-sans text-[11px] uppercase tracking-[0.24em] text-steel sm:block">
-            {t.hero.scroll}
-          </span>
-          <div className="relative h-px w-24 overflow-hidden bg-steel/20 sm:w-40">
-            <motion.span
-              className="absolute inset-y-0 w-1/3 bg-cobalt"
-              animate={{ x: ["-110%", "330%"] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
-        </div>
-      </motion.div>
     </section>
   );
 }

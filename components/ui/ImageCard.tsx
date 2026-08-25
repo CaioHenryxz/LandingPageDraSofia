@@ -91,9 +91,15 @@ export function ImageCard({
         )}
       >
         {/* parallax carriage — taller than the frame so travel never exposes an edge */}
-        <motion.div style={{ y }} className="absolute inset-x-0 -inset-y-[9%]">
+        <motion.div
+          style={{ y: treatment === "portrait" ? 0 : y }}
+          className={cn(
+            "absolute inset-x-0",
+            treatment === "portrait" ? "inset-y-0" : "-inset-y-[9%]",
+          )}
+        >
           <motion.div
-            initial={{ scale: 1.24 }}
+            initial={{ scale: treatment === "portrait" ? 1 : 1.24 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true, margin: "-12% 0px -12% 0px" }}
             transition={{ duration: 1.6, ease: EASE }}
