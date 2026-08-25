@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+  WARM & ORGANIC
+  Golden-hour palette: areia no canvas, musgo no texto e dourado
+  para acentos. A interface continua precisa, mas deixa a pessoa aparecer.
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --color-canvas: #f7f0e6;
+  --color-canvas-2: #efe3d1;
+  --color-navy: #29352b;
+  --color-cobalt: #d49a32;
+  --color-cobalt-deep: #9e6420;
+  --color-steel: #81776a;
+  --color-sand: #ead7bd;
+  --color-olive: #59664a;
+  --color-ink-warm: #362c24;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+
+  --text-body: 1.05rem;
+  --text-lead: 1.25rem;
+  --text-display-sm: clamp(2rem, 5vw, 4rem);
+  --text-display-xs: clamp(1.5rem, 3.4vw, 2.6rem);
+  --text-display-md: clamp(2.2rem, 6vw, 4.6rem);
+  --text-display-lg: clamp(3rem, 8vw, 7rem);
+
+  --ease-clinical: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-body: 1.15rem;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    /* Lenis owns scrolling — native smooth would fight it. */
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt);
+    color: #ffffff;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    * { cursor: auto !important; }
+  }
+}
