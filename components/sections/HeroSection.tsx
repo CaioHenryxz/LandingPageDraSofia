@@ -4,13 +4,11 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { VideoButton } from "@/components/ui/VideoButton";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { CV_PATH, LINKEDIN } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const GOLDEN_HOUR_VIDEO = "https://videos.pexels.com/video-files/3129595/3129595-hd_1920_1080_25fps.mp4";
 
 /**
  * HeroSection
@@ -31,81 +29,49 @@ export function HeroSection() {
   const { t } = useLocale();
   const ref = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const typeYRaw = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const typeYRaw = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const typeY = useSpring(typeYRaw, { stiffness: 220, damping: 40, mass: 0.4 });
-  const ruleY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const nameLines = [t.hero.given, t.hero.family];
 
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40"
+      className="relative overflow-hidden pb-12 pt-28 md:min-h-[calc(100svh-4rem)] md:pb-16 md:pt-36"
     >
-      <video
-        aria-hidden
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-multiply"
-      >
-        <source src={GOLDEN_HOUR_VIDEO} type="video/mp4" />
-      </video>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-canvas/75" />
-      {/* clinical grid — 1px steel rules at 12-col rhythm, barely there */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_18%,rgba(212,154,50,0.16),transparent_28%),linear-gradient(135deg,rgba(234,215,189,0.5),transparent_45%)]" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #64748B 1px, transparent 1px)",
+            "linear-gradient(to right, #59664a 1px, transparent 1px)",
           backgroundSize: "8.333vw 100%",
         }}
       />
-      {/* overhead light pool */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(255,255,255,0.9),rgba(248,250,252,0)_70%)]"
-      />
-
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-12 px-6 md:grid-cols-12 md:gap-8 md:px-10">
-        {/* ── type block: cols 1–7 ── */}
-        <motion.div
-          style={{ y: typeY, opacity: fade }}
-          className="md:col-span-7 md:pb-8"
-        >
+      <div className="relative mx-auto grid w-full max-w-[1240px] gap-10 px-6 md:grid-cols-12 md:items-center md:gap-12 md:px-10">
+        <motion.div style={{ y: typeY }} className="md:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-            className="mb-6 flex items-center gap-4"
+            className="mb-5 flex items-center gap-3"
           >
-            <span className="h-px w-10 bg-cobalt" />
+            <span className="h-px w-8 bg-cobalt" />
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-steel">
               {t.hero.eyebrow}
             </span>
           </motion.div>
 
-          <h1 className="max-w-full overflow-hidden font-display font-light leading-[0.84] tracking-[-0.035em] text-navy">
+          <h1 className="max-w-[11ch] font-display text-[clamp(3.5rem,10vw,7.5rem)] font-light leading-[0.86] tracking-[-0.06em] text-navy">
             {nameLines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.05em]">
+              <span key={line} className="block">
                 <motion.span
-                  initial={{ y: "112%", rotate: 1.5 }}
-                  animate={{ y: "0%", rotate: 0 }}
-                  transition={{ duration: 1.35, ease: EASE, delay: 0.3 + i * 0.09 }}
-                  className={
-                    i === 1
-                      ? "block text-display-lg italic tracking-[-0.05em] text-cobalt will-change-transform"
-                      : "block text-display-lg tracking-[-0.05em] will-change-transform"
-                  }
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, ease: EASE, delay: 0.25 + i * 0.1 }}
+                  className={i === 1 ? "block italic text-cobalt" : "block"}
                 >
                   {line}
                 </motion.span>
@@ -113,19 +79,13 @@ export function HeroSection() {
             ))}
           </h1>
 
-          <motion.div
-            style={{ y: ruleY }}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.75 }}
-            className="my-6 h-px w-full origin-left bg-steel/25"
-          />
+          <div className="my-6 h-px w-full bg-navy/20" />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.85 }}
-            className="max-w-[36ch] font-display text-lead font-light leading-[1.5] text-navy/75"
+            className="max-w-[34ch] font-display text-lead font-light leading-[1.45] text-navy/80"
           >
             {t.hero.statement}
           </motion.p>
@@ -134,14 +94,14 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 1 }}
-            className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-5"
+            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4"
           >
-            <VideoButton href={CV_PATH} videoSrc={GOLDEN_HOUR_VIDEO}>
+            <MagneticButton href={CV_PATH} download variant="solid">
               {t.hero.cv}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5">
                 <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" strokeLinecap="round" />
               </svg>
-            </VideoButton>
+            </MagneticButton>
 
             <MagneticButton href={LINKEDIN} external variant="outline">
               LinkedIn
@@ -154,8 +114,10 @@ export function HeroSection() {
 
         {/* ── image block: cols 8–12, bleeds right ── */}
         <motion.div
-          style={{ opacity: fade }}
-          className="mx-auto w-full max-w-[16rem] md:col-span-4 md:col-start-9 md:mx-0 md:max-w-[20rem] md:-mr-6 lg:-mr-10"
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.25 }}
+          className="mx-auto w-full max-w-[14rem] md:col-span-4 md:col-start-9 md:mx-0 md:max-w-[19rem]"
         >
           <ImageCard
             src={IMAGES.hero.src}
@@ -170,11 +132,11 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-12 grid w-full max-w-[1440px] grid-cols-1 border-y border-steel/20 px-6 sm:grid-cols-3 md:mt-14 md:px-10">
+      <div className="relative mx-auto mt-10 grid w-full max-w-[1240px] grid-cols-3 border-y border-navy/20 px-6 md:mt-12 md:px-10">
         {t.hero.stats.map((stat) => (
-          <div key={stat.label} className="flex items-baseline justify-between gap-4 border-b border-steel/15 py-4 last:border-b-0 sm:block sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0">
-            <strong className="block whitespace-nowrap font-display text-xl font-light tracking-[-0.03em] text-navy md:text-2xl">{stat.value}</strong>
-            <span className="block font-sans text-[11px] uppercase tracking-[0.2em] text-steel">{stat.label}</span>
+          <div key={stat.label} className="min-w-0 border-r border-navy/15 px-2 py-4 first:pl-0 last:border-r-0 last:pr-0 sm:px-5">
+            <strong className="block truncate font-display text-lg font-light tracking-[-0.04em] text-navy sm:text-2xl">{stat.value}</strong>
+            <span className="mt-1 block truncate font-sans text-[9px] uppercase tracking-[0.16em] text-steel sm:text-[11px] sm:tracking-[0.2em]">{stat.label}</span>
           </div>
         ))}
       </div>
